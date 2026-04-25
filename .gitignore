@@ -1,0 +1,17 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.db
+
+# Uploaded files (user data — never push these)
+backend/uploads/
+backend/cleaned/
+backend/charts/
+
+# Environment (contains your secret API key — never push)
+backend/.env
+
+# OS files
+.DS_Store
+Thumbs.db

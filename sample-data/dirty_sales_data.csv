@@ -1,0 +1,33 @@
+Order ID,Customer Name,  Sales Rep  ,Region,Product Category,Units Sold,Revenue ($),Date,Customer Email,Status,Notes
+1001,Alice Johnson,John Smith,North,Electronics,5,1250.00,2024-01-15,alice@email.com,Completed,
+1002,Bob Williams,Jane Doe,South,Clothing,12,480.00,2024-01-16,bob@company.com,Completed,Rush order
+1003,,John Smith,North,Electronics,3,750.00,2024-01-17,,Pending,
+1004,Charlie Brown,Jane Doe,East,Food & Bev,8,320.00,not a date,charlie@test.com,Completed,
+1005,Diana Prince,Bob Jones,West,Electronics,15,3750.00,2024-01-19,diana@hero.com,Completed,VIP customer
+1001,Alice Johnson,John Smith,North,Electronics,5,1250.00,2024-01-15,alice@email.com,Completed,
+1006,Eve Wilson,,South,Clothing,7,280.00,2024-01-20,eve@mail.com,Refunded,
+1007,Frank Castle,Bob Jones,West,Food & Bev,,175.00,2024-01-21,frank@domain.com,Completed,
+1008,Grace Hopper,Jane Doe,East,Electronics,20,5000.00,2024-01-22,grace@tech.com,Completed,High value
+1009,,John Smith,North,,4,400.00,2024-01-23,,Pending,
+1010,Harry Potter,Bob Jones,West,Food & Bev,6,240.00,2024-01-24,harry@magic.com,Completed,
+1011,Iris West,Jane Doe,East,Clothing,9999,400.00,2024-01-25,iris@fast.com,Completed,Possible data error
+1012,James Bond,  ,South,Electronics,2,1800.00,2024-01-26,bond@mi6.com,Completed,Priority
+1013,Karen Page,Bob Jones,West,Food & Bev,5,200.00,2024-01-27,,Pending,
+1014,Loki Thor,John Smith,North,Clothing,11,440.00,2024-01-28,loki@asgard.com,Completed,
+1015,,Jane Doe,East,Electronics,8,2000.00,2024-01-29,,Refunded,Customer complaint
+1016,Mike Ross,Bob Jones,West,Food & Bev,4,160.00,2024-01-30,mike@firm.com,Completed,
+1017,Nancy Drew,John Smith,North,Clothing,14,560.00,2024-01-31,nancy@detective.com,Completed,
+1018,Oscar Wild,Jane Doe,East,,3,300.00,2024-02-01,oscar@art.com,Completed,
+1019,Pam Beesly,Bob Jones,West,Food & Bev,7,280.00,2024-02-02,pam@dunder.com,Completed,
+1020,Quinn Fabray,John Smith,North,Electronics,6,1500.00,2024-02-03,,Pending,
+1020,Quinn Fabray,John Smith,North,Electronics,6,1500.00,2024-02-03,,Pending,
+1021,Rachel Green,Jane Doe,East,Clothing,10,400.00,2024-02-04,rachel@cafe.com,Completed,Central Perk
+1022,Sam Wilson,Bob Jones,West,Food & Bev,,175.00,2024-02-05,sam@avengers.com,Completed,
+1023,Tina Belcher,John Smith,North,Food & Bev,8,320.00,2024-02-06,tina@burgers.com,Completed,
+1024,Uma Thurman,Jane Doe,East,Electronics,5,1250.00,2024-02-07,uma@kill.com,Refunded,
+1025,Victor Stone,Bob Jones,West,Clothing,13,520.00,2024-02-08,cyborg@titans.com,Completed,
+1026,Wanda Maximoff,John Smith,North,Electronics,99999,2500000.00,2024-02-09,wanda@xmen.com,Completed,Outlier - check
+1027,Xena Warrior,Jane Doe,East,Food & Bev,6,240.00,2024-02-10,xena@warrior.com,Completed,
+1028,Yara Greyjoy,Bob Jones,West,Clothing,8,320.00,2024-02-11,yara@iron.com,Completed,
+1029,Zoe Washburne,John Smith,North,Electronics,4,1000.00,2024-02-12,zoe@serenity.com,Completed,
+1030,Adam Ant,Jane Doe,East,Food & Bev,,,2024-02-13,adam@stand.com,Pending,Missing data

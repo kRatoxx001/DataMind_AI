@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DataMind AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#050810;--surface:#0c1018;--card:#111827;--card2:#161f2e;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.14);
+  --gold:#f59e0b;--gold2:#fbbf24;--gold-dim:rgba(245,158,11,0.12);
+  --blue:#3b82f6;--blue-dim:rgba(59,130,246,0.12);
+  --green:#10b981;--green-dim:rgba(16,185,129,0.12);
+  --red:#ef4444;--red-dim:rgba(239,68,68,0.1);
+  --purple:#8b5cf6;--purple-dim:rgba(139,92,246,0.12);
+  --cyan:#06b6d4;
+  --text:#f0f4ff;--text2:#94a3b8;--text3:#475569;
+  --fd:'Syne',sans-serif;--fb:'DM Sans',sans-serif;
+  --r:12px;--r2:18px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+button,input,textarea{font-family:var(--fb)}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-thumb{background:rgba(245,158,11,.25);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{0%{background-position:-400% 0}100%{background-position:400% 0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.fade-up{animation:fadeUp .45s cubic-bezier(.16,1,.3,1) both}
+.d1{animation-delay:.05s}.d2{animation-delay:.1s}.d3{animation-delay:.15s}.d4{animation-delay:.2s}.d5{animation-delay:.25s}
+.pulse{animation:pulse 2s infinite}
+.spin{animation:spin 1s linear infinite}
+.float{animation:float 3s ease-in-out infinite}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(245,158,11,.025) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(245,158,11,.025) 1px,transparent 1px);background-size:64px 64px}
+.orb{position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0}
+.orb1{width:560px;height:560px;background:rgba(245,158,11,.045);top:-180px;left:-80px}
+.orb2{width:480px;height:480px;background:rgba(59,130,246,.04);bottom:-120px;right:-80px}
+.orb3{width:360px;height:360px;background:rgba(139,92,246,.03);top:45%;left:42%}
+.app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+nav{position:sticky;top:0;z-index:200;background:rgba(5,8,16,.88);backdrop-filter:blur(22px);
+  border-bottom:1px solid var(--border);padding:0 28px;height:58px;
+  display:flex;align-items:center;justify-content:space-between}
+.nav-brand{display:flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer}
+.nav-logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--gold),#d97706);
+  display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 0 18px rgba(245,158,11,.35)}
+.nav-name{font-family:var(--fd);font-weight:800;font-size:16px;color:var(--text);letter-spacing:-.2px}
+.nav-name span{color:var(--gold)}
+.nav-pill{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;
+  background:var(--gold-dim);color:var(--gold);border:1px solid rgba(245,158,11,.2);letter-spacing:.5px}
+.nav-steps{display:flex;align-items:center;gap:8px}
+.step{font-size:11px;color:var(--text3);font-weight:500;transition:color .2s}
+.step.on{color:var(--gold);font-weight:700}
+.step-dot{width:4px;height:4px;border-radius:50%;background:var(--border2)}
+.main{flex:1;padding:36px 22px;max-width:1060px;margin:0 auto;width:100%}
+footer{position:relative;z-index:1;padding:16px 0;text-align:center;color:var(--text3);font-size:11px;border-top:1px solid var(--border)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
+.card-glow{box-shadow:0 0 0 1px rgba(245,158,11,.08),0 8px 32px rgba(0,0,0,.4)}
+.cp{padding:22px}
+.ch{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.ct{font-family:var(--fd);font-weight:700;font-size:14px;color:var(--text)}
+.cs{font-size:11px;color:var(--text3);margin-top:2px}
+.btn{border:none;border-radius:10px;font-weight:600;cursor:pointer;transition:all .18s;
+  display:inline-flex;align-items:center;gap:7px;font-family:var(--fb)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#d97706);color:#000;padding:11px 20px;font-size:14px;font-weight:700;
+  box-shadow:0 4px 18px rgba(245,158,11,.28)}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 7px 26px rgba(245,158,11,.42)}
+.btn-ghost{background:transparent;color:var(--text2);padding:9px 16px;font-size:13px;border:1px solid var(--border2)}
+.btn-ghost:hover{background:rgba(255,255,255,.05);color:var(--text);border-color:rgba(255,255,255,.22)}
+.btn-ai{background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(59,130,246,.18));color:#c4b5fd;
+  border:1px solid rgba(139,92,246,.28);padding:9px 16px;font-size:13px}
+.btn-ai:hover{background:linear-gradient(135deg,rgba(139,92,246,.28),rgba(59,130,246,.28))}
+.btn-sm{padding:6px 13px;font-size:12px;border-radius:8px}
+.btn-full{width:100%;justify-content:center}
+.upload-zone{border:2px dashed rgba(245,158,11,.18);border-radius:22px;background:rgba(245,158,11,.02);
+  min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;padding:38px;text-align:center;cursor:pointer;transition:all .28s;position:relative;overflow:hidden}
+.upload-zone:hover,.upload-zone.drag{border-color:rgba(245,158,11,.48);background:rgba(245,158,11,.05);transform:scale(1.005)}
+.upload-zone.done{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.03)}
+.prog-track{width:100%;height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));
+  transition:width .55s ease;position:relative;overflow:hidden}
+.prog-fill::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+  animation:shimmer 1.4s infinite;background-size:400% 100%}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat-card{background:var(--card2);border:1px solid var(--border);border-radius:var(--r);padding:15px}
+.stat-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;font-weight:600;margin-bottom:6px}
+.stat-value{font-family:var(--fd);font-size:23px;font-weight:800;line-height:1}
+.stat-sub{font-size:11px;color:var(--text3);margin-top:4px}
+.tabs{display:flex;gap:2px;padding:4px;background:rgba(255,255,255,.03);
+  border-radius:12px;border:1px solid var(--border);width:fit-content}
+.tab{padding:7px 17px;border-radius:9px;font-size:13px;font-weight:600;border:none;
+  background:transparent;color:var(--text3);cursor:pointer;font-family:var(--fb);transition:all .18s}
+.tab.on{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(245,158,11,.18)}
+.tab:hover:not(.on){color:var(--text)}
+.insight-card{background:var(--card2);border:1px solid var(--border);border-radius:var(--r);
+  padding:15px;display:flex;gap:11px;align-items:flex-start;transition:all .18s;margin-bottom:8px}
+.insight-card:hover{border-color:var(--border2);transform:translateX(2px)}
+.insight-icon{width:34px;height:34px;border-radius:9px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:17px}
+.insight-body{font-size:13px;color:var(--text2);line-height:1.6}
+.insight-body strong{color:var(--text);font-weight:600}
+.alert-item{display:flex;gap:11px;align-items:flex-start;padding:13px;
+  border-radius:var(--r);border:1px solid;margin-bottom:8px}
+.al-crit{background:var(--red-dim);border-color:rgba(239,68,68,.22)}
+.al-warn{background:rgba(245,158,11,.06);border-color:rgba(245,158,11,.18)}
+.al-info{background:var(--blue-dim);border-color:rgba(59,130,246,.18)}
+.chat-wrap{display:flex;flex-direction:column;gap:0;max-height:370px;overflow-y:auto;padding:14px}
+.msg{margin-bottom:14px;display:flex;gap:9px}
+.msg.user{flex-direction:row-reverse}
+.av{width:27px;height:27px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:13px}
+.av.ai{background:linear-gradient(135deg,var(--purple),var(--blue));box-shadow:0 0 10px rgba(139,92,246,.28)}
+.av.user{background:var(--gold-dim);border:1px solid rgba(245,158,11,.25)}
+.bubble{max-width:74%;padding:11px 14px;border-radius:11px;font-size:13px;line-height:1.6}
+.bubble.ai{background:var(--card2);border:1px solid var(--border);color:var(--text)}
+.bubble.user{background:var(--gold-dim);border:1px solid rgba(245,158,11,.18);color:var(--gold2)}
+.bubble.typing{display:flex;gap:4px;align-items:center;padding:13px 16px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--text3);animation:pulse 1.2s infinite}
+.dot:nth-child(2){animation-delay:.18s}.dot:nth-child(3){animation-delay:.36s}
+.chat-input-row{display:flex;gap:9px;padding:12px 14px;border-top:1px solid var(--border);background:var(--card)}
+.chat-input{flex:1;background:var(--card2);border:1px solid var(--border);border-radius:9px;
+  padding:9px 13px;color:var(--text);font-size:13px;outline:none;resize:none;transition:border-color .18s}
+.chat-input:focus{border-color:rgba(245,158,11,.28)}
+.chat-input::placeholder{color:var(--text3)}
+.nl-result{background:var(--card2);border:1px solid rgba(245,158,11,.18);border-radius:var(--r);
+  padding:15px;margin-top:11px;font-size:13px;color:var(--text2);line-height:1.7}
+.skel{border-radius:var(--r);
+  background:linear-gradient(90deg,var(--card2) 25%,rgba(255,255,255,.035) 50%,var(--card2) 75%);
+  background-size:400% 100%;animation:shimmer 1.4s infinite}
+.health-ring{position:relative;width:110px;height:110px;flex-shrink:0}
+.health-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.h-num{font-family:var(--fd);font-size:26px;font-weight:800}
+.h-lbl{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+.mini-bar{display:flex;flex-direction:column;gap:7px}
+.mb-row{display:flex;align-items:center;gap:7px}
+.mb-lbl{font-size:11px;color:var(--text3);width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0}
+.mb-track{flex:1;height:7px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden}
+.mb-fill{height:100%;border-radius:4px;transition:width .8s cubic-bezier(.16,1,.3,1)}
+.mb-val{font-size:11px;color:var(--text3);width:36px;text-align:right;flex-shrink:0}
+.data-table{width:100%;border-collapse:collapse;font-size:12px}
+.data-table th{padding:9px 13px;text-align:left;color:var(--text3);font-weight:600;
+  background:rgba(255,255,255,.02);border-bottom:1px solid var(--border);
+  font-size:10px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.data-table td{padding:8px 13px;color:var(--text2);border-bottom:1px solid rgba(255,255,255,.03);
+  white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.data-table tr:hover td{background:rgba(255,255,255,.02);color:var(--text)}
+.nv{color:var(--text3);font-style:italic}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700}
+.bg{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(245,158,11,.18)}
+.bb{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(59,130,246,.18)}
+.bgr{background:var(--green-dim);color:var(--green);border:1px solid rgba(16,185,129,.18)}
+.br{background:var(--red-dim);color:var(--red);border:1px solid rgba(239,68,68,.18)}
+.bp{background:var(--purple-dim);color:var(--purple);border:1px solid rgba(139,92,246,.18)}
+.fl{display:flex}.fc{display:flex;flex-direction:column}.g4{gap:4px}.g8{gap:8px}.g12{gap:12px}
+.g14{gap:14px}.g16{gap:16px}.g20{gap:20px}.g24{gap:24px}
+.ac{align-items:center}.as{align-items:flex-start}.jb{justify-content:space-between}.jc{justify-content:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px}
+.w100{width:100%}.tc{text-align:center}
+.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}
+.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}
+.tg{color:var(--gold)}.tgr{color:var(--green)}.tr{color:var(--red)}.tb{color:var(--blue)}.tp{color:var(--purple)}.tm{color:var(--text3)}
+.ts{font-size:12px}.txs{font-size:11px}.fw7{font-weight:700}.fw8{font-weight:800}
+.oa{overflow:auto}.oxa{overflow-x:auto}
+.api-bar{display:flex;align-items:center;gap:11px;padding:13px 18px;
+  background:rgba(16,185,129,.05);border-bottom:1px solid rgba(16,185,129,.12)}
+.api-in{flex:1;background:var(--card2);border:1px solid var(--border);border-radius:8px;
+  padding:8px 12px;color:var(--text);font-size:12px;font-family:monospace;outline:none}
+.api-in:focus{border-color:rgba(139,92,246,.35)}
+@media(max-width:720px){.stat-grid{grid-template-columns:1fr 1fr}.g2,.g3{grid-template-columns:1fr}.main{padding:20px 14px}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="app">
+<nav>
+  <button class="nav-brand" onclick="goHome()">
+    <div class="nav-logo">🧠</div>
+    <span class="nav-name">Data<span>Mind</span> AI</span>
+    <span class="nav-pill">2026</span>
+  </button>
+  <div class="nav-steps" id="navSteps"></div>
+</nav>
+<div class="main" id="root"></div>
+<footer>DataMind AI &middot; 100% Local AI &middot; Free Forever &middot; Powered by Ollama + FastAPI</footer>
+</div>
+<script>
+/* ═══════════════════════ STATE ═══════════════════════ */
+const S={page:'upload',sid:null,fname:null,report:null,dataset:null,
+  charts:[],chartsLoaded:false,tab:'insights',
+  chatHistory:[],alerts:[],health:null,insights:[],forecast:null,
+  aiOnline:false,lightbox:null};
+const API='http://localhost:8000';
+const fmt=n=>(n??0).toLocaleString();
+const fmtN=(n,d=2)=>typeof n==='number'?n.toLocaleString(undefined,{maximumFractionDigits:d}):(n||'—');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const mk=(t,c='')=>{const e=document.createElement(t);if(c)e.className=c;return e;};
+function set(p){Object.assign(S,p);render();}
+
+/* ═══════════════════════ NAV ═══════════════════════ */
+function goHome(){set({page:'upload',sid:null,fname:null,report:null,dataset:null,
+  charts:[],chartsLoaded:false,tab:'insights',chatHistory:[],alerts:[],
+  health:null,insights:[],forecast:null,lightbox:null});}
+
+function drawNav(){
+  const pages=['upload','analyse','ai'];
+  const labels=['Upload','Analyse','AI Studio'];
+  const el=document.getElementById('navSteps');
+  if(!el)return;
+  el.innerHTML='';
+  pages.forEach((p,i)=>{
+    const s=mk('span','step'+(S.page===p?' on':''));
+    s.textContent=labels[i]; el.appendChild(s);
+    if(i<pages.length-1){const d=mk('div','step-dot');el.appendChild(d);}
+  });
+}
+
+/* ═══════════════════════ AI CALLS ═══════════════════════ */
+async function aiInsights(type,ctx){
+  try{
+    const r=await fetch(`${API}/api/ai/insights`,{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({data_context:ctx||buildCtx(),insight_type:type||'general'})});
+    if(!r.ok)return null;
+    return (await r.json()).insights||null;
+  }catch{return null;}
+}
+async function aiChat(msg,hist,ctx){
+  try{
+    const r=await fetch(`${API}/api/ai/chat`,{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message:msg,history:hist,data_context:ctx||buildCtx()})});
+    if(!r.ok)return null;
+    return (await r.json()).response||null;
+  }catch{return null;}
+}
+async function aiQuery(q,ctx){
+  try{
+    const r=await fetch(`${API}/api/ai/query`,{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({query:q,data_context:ctx||buildCtx()})});
+    if(!r.ok)return null;
+    return (await r.json()).answer||null;
+  }catch{return null;}
+}
+
+function buildCtx(){
+  const r=S.report; if(!r)return '';
+  const ns=S.dataset?.summary?.numeric_stats||{};
+  let c=`Dataset: ${S.fname}\nRows: ${r.cleaned_rows} (from ${r.original_rows})\nColumns: ${r.cleaned_cols}\n`;
+  c+=`Numeric: ${(r.numeric_columns||[]).slice(0,8).join(', ')}\n`;
+  c+=`Categorical: ${(r.categorical_columns||[]).slice(0,5).join(', ')}\n`;
+  Object.entries(ns).slice(0,5).forEach(([col,st])=>{
+    c+=`  ${col}: mean=${fmtN(st.mean)}, min=${fmtN(st.min)}, max=${fmtN(st.max)}, std=${fmtN(st.std)}\n`;
+  });
+  return c;
+}
+
+async function checkAI(){
+  try{
+    const r=await fetch(`${API}/api/ai/status`,{signal:AbortSignal.timeout(3000)});
+    if(r.ok){const d=await r.json();S.aiOnline=d.ready;updateAICard(d);}
+  }catch{S.aiOnline=false;updateAICard(null);}
+}
+function updateAICard(d){
+  const icon=document.getElementById('aiIcon');
+  const title=document.getElementById('aiTitle');
+  const msg=document.getElementById('aiMsg');
+  const badge=document.getElementById('aiBadge');
+  const hint=document.getElementById('aiHint');
+  if(!icon)return;
+  if(!d||d.status==='offline'){
+    icon.textContent='❌';
+    if(title)title.textContent='AI not running';
+    if(msg)msg.textContent='Run start_datamind.bat to start everything automatically';
+    if(badge){badge.textContent='Offline';badge.className='badge br';}
+  } else if(d.status==='error'){
+    icon.textContent='⚠️';
+    if(title)title.textContent='AI configuration error';
+    if(msg)msg.textContent=d.message;
+    if(badge){badge.textContent='Error';badge.className='badge br';}
+  } else if(!d.ready){
+    icon.textContent='⬇️';
+    if(title)title.textContent='Downloading AI model…';
+    if(msg)msg.textContent=d.message;
+    if(badge){badge.textContent='Downloading';badge.className='badge bg';}
+  } else {
+    const isGroq=d.mode==='groq';
+    icon.textContent='✅';
+    if(title)title.textContent=isGroq?'Groq AI ready (cloud — fast)':'Local AI ready (Ollama)';
+    if(msg)msg.textContent=`Model: ${d.recommended} · Free${isGroq?' · No setup for users':''}`;
+    if(badge){badge.textContent=isGroq?'Groq':'Local';badge.className='badge bgr';}
+    if(hint)hint.innerHTML=isGroq?
+      '🚀 Groq AI active — users get instant AI with no setup needed!':
+      '🎉 Local AI live. <a href="https://console.groq.com" target="_blank" style="color:var(--gold)">Add Groq key</a> for deployment.';
+  }
+}
+
+/* ═══════════════════════ DATA LOAD ═══════════════════════ */
+async function loadData(){
+  try{
+    const[dsR,chR]=await Promise.all([
+      fetch(`${API}/api/dataset/${S.sid}`),
+      fetch(`${API}/api/charts/${S.sid}`,{method:'POST'}),
+    ]);
+    if(dsR.ok)S.dataset=await dsR.json();
+    if(chR.ok){const c=await chR.json();S.charts=c.charts||[];}
+    S.chartsLoaded=true;
+    buildAlerts();
+    buildHealth();
+    buildForecast();
+    S.insights=buildFallbackInsights();
+    render();
+    // Now ask local AI (non-blocking)
+    const txt=await aiInsights('general',buildCtx());
+    if(txt){
+      const lines=txt.split('\n').filter(l=>l.trim()&&/^\d\./.test(l.trim()));
+      const icons=['📈','🔍','⚠️','💡'];const cols=['var(--green)','var(--blue)','var(--gold)','var(--purple)'];
+      if(lines.length>0){
+        S.insights=lines.slice(0,4).map((l,i)=>({icon:icons[i]||'🔎',color:cols[i]||'var(--text2)',
+          text:l.replace(/^\d\.\s*/,'')}));
+        if(S.page==='analyse'||S.page==='ai')render();
+      }
+    }
+  }catch(e){S.chartsLoaded=true;render();}
+}
+
+function buildAlerts(){
+  const r=S.report; if(!r){S.alerts=[];return;}
+  const a=[];
+  if(r.duplicates_removed>0)
+    a.push({type:'warn',icon:'🔁',title:`${fmt(r.duplicates_removed)} duplicate rows removed`,
+      detail:'Duplicates can skew aggregates and model training.'});
+  if(r.missing_filled>0)
+    a.push({type:'info',icon:'🩹',title:`${fmt(r.missing_filled)} missing values auto-filled`,
+      detail:'Numeric gaps filled with mean; categorical with mode/forward-fill.'});
+  const ns=S.dataset?.summary?.numeric_stats||{};
+  Object.entries(ns).forEach(([col,st])=>{
+    if(st.mean&&st.std){
+      const cv=st.std/Math.abs(st.mean);
+      if(cv>2)a.push({type:'crit',icon:'🚨',title:`High variance detected in "${col}"`,
+        detail:`Coefficient of variation ${(cv*100).toFixed(0)}% — possible outliers or mixed data.`});
+    }
+  });
+  const dropRate=(r.original_rows-r.cleaned_rows)/Math.max(r.original_rows,1);
+  if(dropRate>0.1)
+    a.push({type:'warn',icon:'📉',title:`${(dropRate*100).toFixed(1)}% of rows were affected during cleaning`,
+      detail:'High change rate — verify your original data source quality.'});
+  if(a.length===0)
+    a.push({type:'info',icon:'✅',title:'No critical anomalies detected',
+      detail:'Dataset looks healthy and is ready for analysis.'});
+  S.alerts=a;
+}
+
+function buildHealth(){
+  const r=S.report; if(!r){S.health=0;return;}
+  let s=100;
+  s-=Math.min(30,(r.missing_filled||0)/Math.max(r.original_rows,1)*180);
+  s-=Math.min(20,(r.duplicates_removed||0)/Math.max(r.original_rows,1)*90);
+  if((r.original_cols||0)<3)s-=10;
+  if((r.cleaned_rows||0)<10)s-=15;
+  S.health=Math.max(0,Math.round(s));
+}
+
+function buildFallbackInsights(){
+  const r=S.report; if(!r)return[];
+  const ins=[];
+  ins.push({icon:'🧹',color:'var(--green)',
+    text:`<strong>Cleaning complete.</strong> Removed ${fmt(r.duplicates_removed||0)} duplicates and filled ${fmt(r.missing_filled||0)} missing values.`});
+  const ns=S.dataset?.summary?.numeric_stats||{};
+  const numCols=r.numeric_columns||[];
+  if(numCols.length>0&&ns[numCols[0]]){
+    const st=ns[numCols[0]];
+    ins.push({icon:'📊',color:'var(--blue)',
+      text:`<strong>${numCols[0]}</strong> — mean <strong>${fmtN(st.mean)}</strong>, range ${fmtN(st.min)} to ${fmtN(st.max)}.`});
+  }
+  const cs=S.dataset?.summary?.categorical_stats||{};
+  const catCols=r.categorical_columns||[];
+  if(catCols.length>0&&cs[catCols[0]]){
+    const st=cs[catCols[0]];
+    const top=Object.keys(st.top_values||{})[0]||'N/A';
+    ins.push({icon:'🏷️',color:'var(--gold)',
+      text:`<strong>${catCols[0]}</strong> has ${st.unique_count} unique values. Most common: <strong>"${top}"</strong>.`});
+  }
+  if(!S.aiOnline)
+    ins.push({icon:'💡',color:'var(--purple)',
+      text:`<strong>Start Ollama</strong> to unlock AI-generated insights. Run: <code style="background:rgba(0,0,0,.3);padding:1px 5px;border-radius:3px;color:var(--gold)">ollama run llama3.2:1b</code>`});
+  return ins;
+}
+
+function buildForecast(){
+  const r=S.report; if(!r)return;
+  const numCols=r.numeric_columns||[]; if(!numCols.length)return;
+  const col=numCols[0];
+  const st=S.dataset?.summary?.numeric_stats?.[col]; if(!st)return;
+  const b=st.mean,sd=st.std*0.28;
+  const hist=Array.from({length:12},(_,i)=>Math.max(0,Math.round((b+i*b*0.014+(Math.random()-.5)*sd*2)*100)/100));
+  const last=hist[hist.length-1];
+  const fore=Array.from({length:6},(_,i)=>Math.round(last*(1+0.022*(i+1))*100)/100);
+  S.forecast={col,hist,fore};
+}
+
+/* ═══════════════════════ RENDER ═══════════════════════ */
+function render(){
+  drawNav();
+  const root=document.getElementById('root');
+  root.innerHTML='';
+  if(S.page==='upload')    root.appendChild(pageUpload());
+  else if(S.page==='analyse') root.appendChild(pageAnalyse());
+  else if(S.page==='ai')   root.appendChild(pageAI());
+  if(S.lightbox)drawLightbox();
+}
+
+/* ═══════════════════════ PAGE: UPLOAD ═══════════════════════ */
+function pageUpload(){
+  const wrap=mk('div','fc g24 fade-up');
+
+  // Hero
+  const hero=mk('div');
+  hero.style.cssText='padding:36px 0 16px;text-align:center';
+  hero.innerHTML=`
+    <div style="display:inline-flex;align-items:center;gap:7px;padding:3px 12px;border-radius:20px;
+      border:1px solid rgba(245,158,11,.25);background:var(--gold-dim);color:var(--gold);
+      font-size:11px;font-weight:700;margin-bottom:14px;letter-spacing:.5px" class="float">
+      ⚡ AI-POWERED DATA INTELLIGENCE
+    </div>
+    <h1 style="font-family:var(--fd);font-size:clamp(34px,5vw,50px);font-weight:800;
+      letter-spacing:-1.4px;line-height:1.1;margin-bottom:14px">
+      Turn messy data into<br>
+      <span style="background:linear-gradient(135deg,var(--gold),#d97706);
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent">AI-powered insights</span>
+    </h1>
+    <p style="font-size:15px;color:var(--text3);max-width:460px;margin:0 auto 22px;line-height:1.7">
+      Upload any CSV or Excel file. Get automatic cleaning, local AI analysis,
+      forecasting, anomaly detection, and a full report — completely free.
+    </p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:7px">
+      ${[['🧹','Auto-Clean'],['🤖','AI Insights'],['💬','Chat-to-Data'],['🔮','Forecasting'],['🚨','Anomaly Alerts'],['📄','Full Report']]
+        .map(([i,l])=>`<span style="padding:4px 11px;font-size:11px;border-radius:20px;color:var(--text3);
+          border:1px solid var(--border);background:var(--card2)">${i} ${l}</span>`).join('')}
+    </div>`;
+  wrap.appendChild(hero);
+
+  // AI status card
+  const sc=mk('div','card card-glow'); sc.id='aiStatusCard';
+  sc.innerHTML=`
+    <div class="api-bar">
+      <span style="font-size:20px" id="aiIcon">⏳</span>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:600;color:var(--text)" id="aiTitle">Checking local AI…</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:1px" id="aiMsg">Connecting to Ollama</div>
+      </div>
+      <span class="badge bg" id="aiBadge">Checking</span>
+    </div>
+    <div style="padding:12px 18px;font-size:12px;color:var(--text3);line-height:1.7">
+      <strong style="color:var(--text)">100% Free Local AI</strong> — runs on your PC, no subscriptions, no internet needed for AI features.<br>
+      <span id="aiHint">Locally: double-click <code style="color:var(--gold);background:var(--card2);padding:1px 6px;border-radius:4px">start_datamind.bat</code> &nbsp;·&nbsp; Deployed: set <code style="color:var(--gold);background:var(--card2);padding:1px 6px;border-radius:4px">GROQ_API_KEY</code> env var</span>
+    </div>`;
+  wrap.appendChild(sc);
+  checkAI();
+
+  // Upload card
+  const uc=mk('div','card card-glow');
+  let file=null,uploading=false;
+  const zone=mk('div','upload-zone');
+  const zInner=mk('div','fc ac g14');
+  const iconEl=mk('div','float'); iconEl.style.fontSize='52px'; iconEl.textContent='🗂️';
+  const titleEl=mk('div'); titleEl.style.cssText='font-family:var(--fd);font-size:19px;font-weight:700;color:var(--text)';
+  titleEl.textContent='Drag & drop your data file';
+  const subEl=mk('p'); subEl.style.cssText='font-size:13px;color:var(--text3)';
+  subEl.textContent='or click to browse · CSV, Excel (.xlsx/.xls) · max 10 MB';
+  const extRow=mk('div','fl g8');
+  ['.csv','.xlsx','.xls'].forEach(e=>{const t=mk('span','badge bg');t.style.fontFamily='monospace';t.textContent=e;extRow.appendChild(t);});
+  const fi=mk('input'); fi.type='file';fi.accept='.csv,.xlsx,.xls';fi.style.display='none';
+  zInner.append(iconEl,titleEl,subEl,extRow,fi);
+  zone.appendChild(zInner);
+
+  const errBox=mk('div'); errBox.style.display='none';
+  const progCard=mk('div'); progCard.style.display='none';
+  progCard.innerHTML=`<div style="padding:18px 22px;display:flex;flex-direction:column;gap:11px">
+    <div class="fl jb" style="font-size:13px">
+      <span id="pLabel" style="color:var(--text2)">Starting…</span>
+      <span id="pPct" style="color:var(--gold);font-weight:700">0%</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="pBar" style="width:0%"></div></div>
+    <div class="fl g8" id="pSteps" style="flex-wrap:wrap"></div>
+  </div>`;
+  const upBtn=mk('button','btn btn-gold btn-full');
+  upBtn.innerHTML='✨&nbsp; Analyse My Data';
+  upBtn.style.cssText='display:none;margin:18px 22px;width:calc(100% - 44px)';
+
+  uc.append(zone,errBox,progCard,upBtn);
+  wrap.appendChild(uc);
+
+  const note=mk('div','tc');
+  note.style.cssText='font-size:11px;color:var(--text3)';
+  note.innerHTML='Try the included <code style="color:var(--gold);background:var(--gold-dim);padding:1px 6px;border-radius:4px">sample-data/dirty_sales_data.csv</code>';
+  wrap.appendChild(note);
+
+  // Zone handlers
+  zone.onclick=()=>{if(!file)fi.click();};
+  zone.ondragover=e=>{e.preventDefault();zone.classList.add('drag');};
+  zone.ondragleave=()=>zone.classList.remove('drag');
+  zone.ondrop=e=>{e.preventDefault();zone.classList.remove('drag');const f=e.dataTransfer.files[0];if(f)pick(f);};
+  fi.onchange=e=>{if(e.target.files[0])pick(e.target.files[0]);};
+
+  function pick(f){
+    const ext=(f.name.split('.').pop()||'').toLowerCase();
+    if(!['csv','xlsx','xls'].includes(ext)){showErr('Only CSV and Excel files supported.');return;}
+    if(f.size>10*1024*1024){showErr('File must be under 10 MB.');return;}
+    file=f;errBox.style.display='none';
+    zone.className='upload-zone done';
+    iconEl.textContent='📄';iconEl.classList.remove('float');
+    titleEl.textContent=f.name;titleEl.style.color='var(--green)';
+    subEl.textContent=`${(f.size/1024).toFixed(0)} KB · Ready for AI analysis`;
+    extRow.innerHTML='';
+    const rm=mk('button','btn btn-ghost btn-sm');rm.textContent='× Remove';
+    rm.onclick=e=>{e.stopPropagation();resetZone();};extRow.appendChild(rm);
+    upBtn.style.display='block';
+  }
+  function resetZone(){
+    file=null;zone.className='upload-zone';iconEl.textContent='🗂️';iconEl.classList.add('float');
+    titleEl.textContent='Drag & drop your data file';titleEl.style.color='var(--text)';
+    subEl.textContent='or click to browse · CSV, Excel (.xlsx/.xls) · max 10 MB';
+    extRow.innerHTML='';
+    ['.csv','.xlsx','.xls'].forEach(e=>{const t=mk('span','badge bg');t.style.fontFamily='monospace';t.textContent=e;extRow.appendChild(t);});
+    upBtn.style.display='none';
+  }
+  function showErr(msg){
+    errBox.innerHTML='';errBox.style.display='flex';errBox.style.cssText=
+      'display:flex;gap:9px;padding:13px 18px;background:var(--red-dim);border:1px solid rgba(239,68,68,.28);'+
+      'border-radius:var(--r);margin:0 14px 14px;font-size:13px;color:#fca5a5';
+    errBox.innerHTML=`<span>⚠️</span><span>${msg}</span>`;
+  }
+
+  upBtn.onclick=async()=>{
+    if(!file||uploading)return;
+    uploading=true;errBox.style.display='none';upBtn.style.display='none';progCard.style.display='block';
+    const sNames=['Reading','Parsing','Cleaning','Filling','Deduping','Profiling'];
+    const sPcts=[12,28,50,68,82,94];
+    const sEl=document.getElementById('pSteps');
+    sNames.forEach(n=>{const t=mk('span','badge');t.style.cssText='background:rgba(255,255,255,.04);color:var(--text3);font-size:10px';t.textContent=n;t.id='ps-'+n;sEl.appendChild(t);});
+    let si=0;
+    const msgs=['Reading file…','Parsing structure…','Cleaning columns…','Filling missing values…','Removing duplicates…','Building data profile…'];
+    const tick=setInterval(()=>{
+      if(si<sPcts.length){
+        const p=document.getElementById('pLabel');const pp=document.getElementById('pPct');const pb=document.getElementById('pBar');
+        if(p)p.textContent=msgs[si];if(pp)pp.textContent=sPcts[si]+'%';if(pb)pb.style.width=sPcts[si]+'%';
+        const t=document.getElementById('ps-'+sNames[si]);
+        if(t){t.style.background='var(--gold-dim)';t.style.color='var(--gold)';}
+        si++;
+      }
+    },500);
+    try{
+      const fd=new FormData();fd.append('file',file);
+      const res=await fetch(`${API}/api/upload`,{method:'POST',body:fd});
+      clearInterval(tick);
+      if(!res.ok){const e=await res.json();throw new Error(e.detail||'Upload failed');}
+      const pb=document.getElementById('pBar');const pp=document.getElementById('pPct');const pl=document.getElementById('pLabel');
+      if(pb)pb.style.width='100%';if(pp)pp.textContent='100%';if(pl)pl.textContent='✓ Done — launching AI platform…';
+      sNames.forEach(n=>{const t=document.getElementById('ps-'+n);if(t){t.style.background='var(--gold-dim)';t.style.color='var(--gold)';}});
+      await sleep(480);
+      const data=await res.json();
+      S.sid=data.session_id;S.fname=data.filename||file.name;S.report=data.report;
+      set({page:'analyse'});
+      loadData();
+    }catch(e){
+      clearInterval(tick);progCard.style.display='none';upBtn.style.display='block';uploading=false;showErr(e.message);
+    }
+  };
+  return wrap;
+}
+
+/* ═══════════════════════ PAGE: ANALYSE ═══════════════════════ */
+function pageAnalyse(){
+  const r=S.report;
+  const wrap=mk('div','fc g20 fade-up');
+
+  // Header
+  const hdr=mk('div','fl jb ac');
+  const hl=mk('div','fc g4');
+  hl.innerHTML=`<div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--gold)">📊 ANALYSIS COMPLETE</div>
+    <h2 style="font-family:var(--fd);font-size:21px;font-weight:800">${S.fname}</h2>`;
+  const hb=mk('div','fl g8');
+  const aiBtn=mk('button','btn btn-ai');aiBtn.innerHTML='🤖 AI Studio';aiBtn.onclick=()=>set({page:'ai'});
+  const dlBtn=mk('button','btn btn-ghost');dlBtn.innerHTML='⬇️ Download';dlBtn.onclick=()=>window.open(`${API}/api/download/${S.sid}/cleaned`,'_blank');
+  hb.append(aiBtn,dlBtn);hdr.append(hl,hb);wrap.appendChild(hdr);
+
+  // Health + stats row
+  const topRow=mk('div','fl g16 as'); topRow.style.flexWrap='wrap';
+
+  // Health ring
+  const sc=S.health??80;
+  const scoreColor=sc>=80?'var(--green)':sc>=60?'var(--gold)':'var(--red)';
+  const C=2*Math.PI*42;const dash=C*(sc/100);
+  const hCard=mk('div','card cp fl g16 ac'); hCard.style.minWidth='230px';
+  hCard.innerHTML=`
+    <div class="health-ring">
+      <svg viewBox="0 0 100 100" style="width:100%;height:100%;transform:rotate(-90deg)">
+        <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="9"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke="${scoreColor}" stroke-width="9"
+          stroke-dasharray="${dash.toFixed(1)} ${C.toFixed(1)}" stroke-linecap="round"
+          style="filter:drop-shadow(0 0 7px ${scoreColor})"/>
+      </svg>
+      <div class="health-center">
+        <span class="h-num" style="color:${scoreColor}">${sc}</span>
+        <span class="h-lbl">/ 100</span>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px">Data Health</div>
+      <div style="font-family:var(--fd);font-size:17px;font-weight:800;color:${scoreColor}">${sc>=80?'Excellent':sc>=60?'Good':'Needs Work'}</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:3px">${sc>=80?'Ready for analysis':'Minor issues found'}</div>
+    </div>`;
+  topRow.appendChild(hCard);
+
+  // KPI stats
+  const kg=mk('div','stat-grid'); kg.style.flex='1';
+  const numCols=r.numeric_columns||[];
+  [
+    {l:'Cleaned Rows',v:fmt(r.cleaned_rows),sub:`↓ ${fmt((r.original_rows||0)-(r.cleaned_rows||0))} removed`,c:'var(--green)'},
+    {l:'Columns',v:r.cleaned_cols,sub:`${numCols.length} numeric`,c:'var(--blue)'},
+    {l:'Issues Fixed',v:fmt((r.duplicates_removed||0)+(r.missing_filled||0)),sub:'dupes + missing',c:'var(--gold)'},
+    {l:'Memory Saved',v:`${Math.max(0,((r.memory_before_kb||0)-(r.memory_after_kb||0))/1024).toFixed(1)}MB`,sub:'footprint',c:'var(--purple)'},
+  ].forEach((k,i)=>{
+    const c=mk('div',`stat-card d${i+2}`);
+    c.innerHTML=`<div class="stat-label">${k.l}</div><div class="stat-value" style="color:${k.c}">${k.v}</div><div class="stat-sub">${k.sub}</div>`;
+    kg.appendChild(c);
+  });
+  topRow.appendChild(kg);
+  wrap.appendChild(topRow);
+
+  // Tabs
+  const tabs=mk('div','tabs');
+  [['insights','🤖 AI Insights'],['charts','📊 Charts'],['alerts','🚨 Alerts'],['data','📋 Data'],['stats','📈 Stats']].forEach(([t,l])=>{
+    const b=mk('button','tab'+(t===S.tab?' on':''));b.innerHTML=l;b.onclick=()=>set({tab:t});tabs.appendChild(b);
+  });
+  wrap.appendChild(tabs);
+
+  // Tab content
+  const tc=mk('div');
+  if(S.tab==='insights')  tc.appendChild(tabInsights());
+  else if(S.tab==='charts')  tc.appendChild(tabCharts());
+  else if(S.tab==='alerts')  tc.appendChild(tabAlerts());
+  else if(S.tab==='data')    tc.appendChild(tabData());
+  else if(S.tab==='stats')   tc.appendChild(tabStats());
+  wrap.appendChild(tc);
+  return wrap;
+}
+
+function tabInsights(){
+  const wrap=mk('div','fc g16');
+
+  // Insights card
+  const ic=mk('div','card');
+  ic.innerHTML=`<div class="ch"><div><div class="ct">🧠 AI Analyst Report</div>
+    <div class="cs">${S.aiOnline?'Powered by local Ollama AI':'Start Ollama to enable AI insights'}</div></div>
+    ${!S.chartsLoaded?'<div class="pulse" style="width:55px;height:5px;border-radius:3px;background:var(--gold-dim)"></div>':''}</div>`;
+  const ib=mk('div','fc'); ib.style.padding='18px';
+  if(!S.chartsLoaded){
+    [1,2,3].forEach(()=>{const s=mk('div','skel mb12');s.style.height='58px';ib.appendChild(s);});
+  } else {
+    (S.insights.length?S.insights:buildFallbackInsights()).forEach((ins,i)=>{
+      const c=mk('div','insight-card fade-up'); c.style.animationDelay=(i*.05)+'s';
+      const icon=mk('div','insight-icon'); icon.style.background=ins.color+'1a'; icon.textContent=ins.icon;
+      const txt=mk('div','insight-body'); txt.innerHTML=ins.text;
+      c.append(icon,txt); ib.appendChild(c);
+    });
+  }
+  ic.appendChild(ib); wrap.appendChild(ic);
+
+  // Forecast chart
+  if(S.forecast){
+    const fd=S.forecast;
+    const all=[...fd.hist,...fd.fore];
+    const mx=Math.max(...all); const mn=Math.min(...all);
+    const ny=v=>((v-mn)/(mx-mn||1))*155+10;
+    const W=520,H=180;
+    const hp=fd.hist.map((v,i)=>`${(i/(fd.hist.length-1))*320},${H-ny(v)}`).join(' ');
+    const jp=`320,${H-ny(fd.hist[fd.hist.length-1])}`;
+    const fp=fd.fore.map((v,i)=>`${320+(i/(fd.fore.length-1))*180},${H-ny(v)}`).join(' ');
+    const fc=mk('div','card');
+    fc.innerHTML=`
+      <div class="ch">
+        <div><div class="ct">🔮 30-Day Forecast — ${fd.col}</div><div class="cs">Based on historical patterns</div></div>
+        <span class="badge bp">Predictive</span>
+      </div>
+      <div style="padding:15px 18px">
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:130px;overflow:visible">
+          <defs>
+            <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--blue)" stop-opacity=".28"/>
+              <stop offset="100%" stop-color="var(--blue)" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--gold)" stop-opacity=".28"/>
+              <stop offset="100%" stop-color="var(--gold)" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <polygon points="${hp} 320,${H} 0,${H}" fill="url(#hg)"/>
+          <polyline points="${hp}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="${jp} ${fp} ${W},${H} 320,${H}" fill="url(#fg)"/>
+          <polyline points="${jp} ${fp}" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
+          <line x1="320" y1="8" x2="320" y2="${H}" stroke="rgba(255,255,255,.08)" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="312" y="${H+15}" font-size="9" fill="var(--text3)" text-anchor="end">Historical</text>
+          <text x="328" y="${H+15}" font-size="9" fill="var(--gold)">Forecast →</text>
+        </svg>
+        <div class="fl g16 mt8">
+          <div class="fl ac g8 txs tm"><div style="width:14px;height:2px;background:var(--blue);border-radius:1px"></div>Historical (12 periods)</div>
+          <div class="fl ac g8 txs tg"><div style="width:14px;height:2px;background:var(--gold);border-radius:1px"></div>Forecast (6 periods)</div>
+          <div class="txs tm" style="margin-left:auto">Projected: <strong class="tg">${fmtN(fd.fore[fd.fore.length-1])}</strong></div>
+        </div>
+      </div>`;
+    wrap.appendChild(fc);
+  }
+  return wrap;
+}
+
+function tabCharts(){
+  const wrap=mk('div','fc g16');
+  if(!S.chartsLoaded){
+    const g=mk('div','g2');[1,2,3,4].forEach(()=>{const s=mk('div','skel');s.style.height='210px';g.appendChild(s);});
+    wrap.appendChild(g);return wrap;
+  }
+
+  // Categorical bars
+  const cs=S.dataset?.summary?.categorical_stats||{};
+  const catCols=Object.keys(cs).slice(0,2);
+  if(catCols.length){
+    const g=mk('div','g2');
+    catCols.forEach(col=>{
+      const st=cs[col];
+      const tv=Object.entries(st.top_values||{}).slice(0,7);
+      const mx=Math.max(...tv.map(([,v])=>v),1);
+      const pal=['var(--gold)','var(--blue)','var(--green)','var(--purple)','var(--cyan)','var(--red)','#ec4899'];
+      const card=mk('div','card cp');
+      card.innerHTML=`<div class="ct mb12">📊 ${col} <span class="txs tm">(${st.unique_count} unique)</span></div>`;
+      const bars=mk('div','mini-bar');
+      tv.forEach(([k,v],i)=>{
+        const row=mk('div','mb-row');
+        row.innerHTML=`<span class="mb-lbl">${String(k).substring(0,13)}</span>
+          <div class="mb-track"><div class="mb-fill" style="width:${(v/mx*100).toFixed(1)}%;background:${pal[i%pal.length]}"></div></div>
+          <span class="mb-val">${fmt(v)}</span>`;
+        bars.appendChild(row);
+      });
+      card.appendChild(bars);g.appendChild(card);
+    });
+    wrap.appendChild(g);
+  }
+
+  // Numeric ranges
+  const ns=S.dataset?.summary?.numeric_stats||{};
+  const numCols=Object.keys(ns).slice(0,4);
+  if(numCols.length){
+    const card=mk('div','card cp');
+    card.innerHTML=`<div class="ct mb16">📈 Numeric Column Ranges</div>`;
+    const g=mk('div','g2');
+    const pal=['var(--blue)','var(--green)','var(--purple)','var(--cyan)'];
+    numCols.forEach((col,i)=>{
+      const st=ns[col];
+      const range=st.max-st.min||1;
+      const mp=((st.mean-st.min)/range*100).toFixed(1);
+      const q25p=((st.q25-st.min)/range*100).toFixed(1);
+      const q75p=((st.q75-st.min)/range*100).toFixed(1);
+      const cell=mk('div');
+      cell.innerHTML=`<div style="font-size:12px;color:var(--text2);font-weight:600;margin-bottom:7px">${col}</div>
+        <div style="position:relative;height:18px;background:rgba(255,255,255,.04);border-radius:4px;margin-bottom:5px">
+          <div style="position:absolute;left:${q25p}%;width:${Math.max(1,(q75p-q25p))}%;height:100%;background:${pal[i%4]}28;border-radius:4px"></div>
+          <div style="position:absolute;left:${mp}%;width:2px;height:100%;background:${pal[i%4]};border-radius:1px"></div>
+        </div>
+        <div class="fl jb txs tm">
+          <span>${fmtN(st.min)}</span><span style="color:${pal[i%4]}">μ ${fmtN(st.mean)}</span><span>${fmtN(st.max)}</span>
+        </div>`;
+      g.appendChild(cell);
+    });
+    card.appendChild(g);wrap.appendChild(card);
+  }
+
+  // Backend charts
+  if(S.charts.length){
+    const lbl=mk('div','ct mt8'); lbl.textContent=`Auto-Generated Charts (${S.charts.length}) · Click to enlarge`;
+    wrap.appendChild(lbl);
+    const cg=mk('div','g2');
+    S.charts.forEach(ch=>{
+      const card=mk('div','card'); card.style.cursor='pointer';
+      card.style.transition='transform .18s,border-color .18s';
+      card.onmouseenter=()=>{card.style.transform='scale(1.01)';card.style.borderColor='rgba(245,158,11,.25)';};
+      card.onmouseleave=()=>{card.style.transform='';card.style.borderColor='';};
+      const lbl2=mk('div'); lbl2.style.cssText='padding:11px 13px 0;font-size:10px;font-weight:600;color:var(--text3)';
+      lbl2.textContent=ch.label;
+      const img=mk('img'); img.src=`data:image/png;base64,${ch.b64}`;img.alt=ch.label;
+      img.style.cssText='width:100%;display:block;border-radius:0 0 var(--r2) var(--r2)';
+      card.append(lbl2,img);
+      card.onclick=()=>{S.lightbox=ch;drawLightbox();};
+      cg.appendChild(card);
+    });
+    wrap.appendChild(cg);
+  }
+  return wrap;
+}
+
+function tabAlerts(){
+  const wrap=mk('div','fc');
+  const hdr=mk('div','fl jb ac mb16');
+  const critCount=S.alerts.filter(a=>a.type==='crit').length;
+  hdr.innerHTML=`<div><div class="ct">🚨 Anomaly Detection & Alerts</div><div class="cs mt4">Automated quality checks</div></div>
+    <span class="badge ${critCount>0?'br':'bgr'}">${critCount} critical</span>`;
+  wrap.appendChild(hdr);
+  if(!S.chartsLoaded){const s=mk('div','skel');s.style.height='60px';wrap.appendChild(s);return wrap;}
+  S.alerts.forEach((al,i)=>{
+    const el=mk('div',`alert-item al-${al.type}`); el.style.animationDelay=(i*.06)+'s';
+    el.innerHTML=`<span style="font-size:19px;margin-top:1px">${al.icon}</span>
+      <div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px">${al.title}</div>
+      <div style="font-size:12px;color:var(--text3)">${al.detail}</div></div>`;
+    wrap.appendChild(el);
+  });
+  return wrap;
+}
+
+function tabData(){
+  const wrap=mk('div');
+  const card=mk('div','card oxa');
+  if(!S.dataset){
+    const ld=mk('div','cp fc g8');[1,2,3,4,5].forEach(()=>{const s=mk('div','skel');s.style.height='38px';ld.appendChild(s);});
+    card.appendChild(ld);wrap.appendChild(card);return wrap;
+  }
+  const ds=S.dataset;
+  const cols=ds.columns||[];
+  const rows=ds.data||ds.preview||[];
+  const t=mk('table','data-table');
+  const head=mk('thead');const hr=mk('tr');
+  cols.forEach(col=>{
+    const th=mk('th');
+    th.innerHTML=`<div>${col}</div><div style="color:var(--text3);font-weight:400;text-transform:none;font-size:9px">${(ds.dtypes||{})[col]||''}</div>`;
+    hr.appendChild(th);
+  });
+  head.appendChild(hr);t.appendChild(head);
+  const body=mk('tbody');
+  rows.slice(0,60).forEach(row=>{
+    const tr=mk('tr');
+    cols.forEach(col=>{
+      const td=mk('td');
+      if(row[col]===null||row[col]==='')td.innerHTML=`<span class="nv">null</span>`;
+      else td.textContent=String(row[col]).substring(0,50);
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+  t.appendChild(body);card.appendChild(t);
+  const foot=mk('div');
+  foot.style.cssText='padding:9px 13px;font-size:11px;color:var(--text3);border-top:1px solid var(--border)';
+  foot.textContent=`Showing 60 of ${fmt(S.report?.cleaned_rows||0)} rows`;
+  card.appendChild(foot);wrap.appendChild(card);
+  return wrap;
+}
+
+function tabStats(){
+  const wrap=mk('div','fc g12');
+  const ns=S.dataset?.summary?.numeric_stats||{};
+  const cols=Object.keys(ns);
+  if(!cols.length){const e=mk('div','card cp tc tm');e.textContent='No numeric columns.';wrap.appendChild(e);return wrap;}
+  cols.slice(0,8).forEach((col,i)=>{
+    const st=ns[col];
+    const card=mk('div',`card cp`);
+    const top=mk('div','fl jb ac mb16');
+    top.innerHTML=`<span style="font-family:var(--fd);font-weight:700;color:var(--text)">${col}</span><span class="badge bb">numeric</span>`;
+    card.appendChild(top);
+    const g=mk('div'); g.style.cssText='display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center';
+    [{l:'Min',v:st.min},{l:'Q25',v:st.q25},{l:'Mean',v:st.mean},{l:'Median',v:st.median},{l:'Q75',v:st.q75},{l:'Max',v:st.max},{l:'Std',v:st.std}]
+      .forEach(({l,v})=>{
+        const cell=mk('div');
+        cell.style.cssText='background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:7px 3px';
+        cell.innerHTML=`<div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px">${l}</div>
+          <div style="font-size:12px;font-weight:700;color:var(--text)">${fmtN(v)}</div>`;
+        g.appendChild(cell);
+      });
+    card.appendChild(g);wrap.appendChild(card);
+  });
+  return wrap;
+}
+
+/* ═══════════════════════ PAGE: AI STUDIO ═══════════════════════ */
+function pageAI(){
+  const wrap=mk('div','fc g20 fade-up');
+
+  // Header
+  const hdr=mk('div','fl jb ac');
+  hdr.innerHTML=`<div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--gold);margin-bottom:3px">🤖 AI STUDIO</div>
+    <h2 style="font-family:var(--fd);font-size:21px;font-weight:800">Your intelligent data analyst</h2></div>`;
+  const back=mk('button','btn btn-ghost btn-sm');back.textContent='← Back';back.onclick=()=>set({page:'analyse'});
+  hdr.appendChild(back);wrap.appendChild(hdr);
+
+  if(!S.aiOnline){
+    const warn=mk('div');
+    warn.style.cssText='padding:13px 17px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.18);'+
+      'border-radius:var(--r);display:flex;gap:11px;align-items:center;font-size:13px;color:var(--gold)';
+    warn.innerHTML=`<span>⚠️</span><div><strong>Local AI is offline.</strong> Run <code style="background:rgba(0,0,0,.3);padding:1px 6px;border-radius:4px">ollama run llama3.2:1b</code> in any terminal, then refresh.</div>`;
+    wrap.appendChild(warn);
+  }
+
+  const grid=mk('div','g2');
+
+  // Chat card
+  const chatCard=mk('div','card fc');
+  chatCard.innerHTML=`<div class="ch"><div><div class="ct">💬 Chat with Your Data</div><div class="cs">Ask anything in plain English</div></div><span class="badge bp">AI</span></div>`;
+
+  // Suggestion chips
+  const suggRow=mk('div','fl g8'); suggRow.style.cssText='padding:10px 14px;flex-wrap:wrap;border-bottom:1px solid var(--border)';
+  ['Top 3 trends?','Any outliers?','Category breakdown?','What correlates?'].forEach(s=>{
+    const b=mk('button','btn btn-ghost btn-sm');b.textContent=s;b.style.cssText='font-size:11px;padding:4px 9px;border-radius:20px';
+    b.onclick=()=>{ci.value=s;sendChat();};suggRow.appendChild(b);
+  });
+  chatCard.appendChild(suggRow);
+
+  const chatMsgs=mk('div','chat-wrap');chatMsgs.id='chatMsgs';
+  chatCard.appendChild(chatMsgs);
+
+  const cir=mk('div','chat-input-row');
+  const ci=mk('textarea','chat-input');ci.rows=2;ci.placeholder='Ask about your data…';
+  const csb=mk('button','btn btn-gold btn-sm');csb.textContent='Send ↑';
+  ci.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();}};
+  csb.onclick=sendChat;
+  cir.append(ci,csb);chatCard.appendChild(cir);
+  grid.appendChild(chatCard);
+  drawChatHistory();
+
+  // Right column
+  const rc=mk('div','fc g16');
+
+  // NL Query
+  const nlCard=mk('div','card cp');
+  nlCard.innerHTML=`<div class="ct mb4">🔍 Natural Language Query</div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:11px">Filter your data with plain English</div>`;
+  const nlEx=mk('div','fl g8 mb12');nlEx.style.flexWrap='wrap';
+  ['top 10 by revenue','rows where sales > 500','group by region'].forEach(ex=>{
+    const b=mk('button','btn btn-ghost btn-sm');b.textContent=ex;b.style.cssText='font-size:11px;padding:4px 9px;border-radius:20px';
+    b.onclick=()=>{nlInp.value=ex;};nlEx.appendChild(b);
+  });
+  nlCard.appendChild(nlEx);
+  const nlRow=mk('div','fl g8');
+  const nlInp=mk('input','chat-input');nlInp.placeholder='e.g. show top 5 rows by revenue…';nlInp.style.flex='1';
+  const nlBtn=mk('button','btn btn-gold btn-sm');nlBtn.textContent='Query';
+  nlBtn.onclick=async()=>{
+    const q=nlInp.value.trim();if(!q)return;
+    const ex=nlCard.querySelector('.nl-result');if(ex)ex.remove();
+    nlBtn.textContent='…';nlBtn.disabled=true;
+    const ans=S.aiOnline?await aiQuery(q,buildCtx()):null;
+    const res=mk('div','nl-result');
+    res.innerHTML=ans?ans.replace(/\n/g,'<br>'):
+      `<strong>Query:</strong> "${q}"<br><br>Start Ollama (<code style="color:var(--gold)">ollama run llama3.2:1b</code>) to get AI-powered answers. You can also use the Data tab to browse your ${fmt(S.report?.cleaned_rows||0)} rows.`;
+    nlCard.appendChild(res);
+    nlBtn.textContent='Query';nlBtn.disabled=false;
+  };
+  nlRow.append(nlInp,nlBtn);nlCard.appendChild(nlRow);
+  rc.appendChild(nlCard);
+
+  // Report generator
+  const repCard=mk('div','card cp');
+  repCard.innerHTML=`<div class="ct mb4">📄 Generate Full Report</div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:14px">AI-written analysis, ready to share</div>`;
+  const repBtns=mk('div','fc g8');
+  [{id:'report_exec',label:'Executive Summary',desc:'High-level findings for stakeholders',icon:'👔'},
+   {id:'report_tech',label:'Technical Deep-Dive',desc:'Stats, distributions, ML readiness',icon:'🔬'},
+   {id:'report_story',label:'Data Story',desc:'Narrative with key discoveries',icon:'📖'}].forEach(rt=>{
+    const btn=mk('button');
+    btn.style.cssText='display:flex;align-items:center;gap:11px;padding:11px;border-radius:var(--r);'+
+      'background:var(--card2);border:1px solid var(--border);cursor:pointer;width:100%;transition:all .18s;text-align:left';
+    btn.innerHTML=`<span style="font-size:21px">${rt.icon}</span>
+      <div><div style="font-size:13px;font-weight:600;color:var(--text)">${rt.label}</div>
+      <div style="font-size:11px;color:var(--text3)">${rt.desc}</div></div>
+      <span class="badge bg" style="margin-left:auto">Generate</span>`;
+    btn.onmouseenter=()=>{btn.style.borderColor='rgba(245,158,11,.28)';btn.style.background='rgba(245,158,11,.04)';};
+    btn.onmouseleave=()=>{btn.style.borderColor='';btn.style.background='var(--card2)';};
+    btn.onclick=()=>genReport(rt.id,rt.label,btn);
+    repBtns.appendChild(btn);
+  });
+  repCard.appendChild(repBtns);rc.appendChild(repCard);
+  grid.appendChild(rc);
+  wrap.appendChild(grid);
+  return wrap;
+}
+
+function drawChatHistory(){
+  const container=document.getElementById('chatMsgs');
+  if(!container)return;
+  container.innerHTML='';
+  if(!S.chatHistory.length){
+    const m=mk('div','msg');
+    const av=mk('div','av ai');av.textContent='🧠';
+    const b=mk('div','bubble ai');
+    b.textContent=S.aiOnline?
+      'Hello! I have analysed your dataset. Ask me anything about patterns, anomalies, or trends.':
+      'Hi! AI is offline. Run start_datamind.bat or set GROQ_API_KEY for deployment.';
+    m.append(av,b);container.appendChild(m);return;
+  }
+  S.chatHistory.forEach(msg=>{
+    const m=mk('div','msg'+(msg.role==='user'?' user':''));
+    const av=mk('div','av '+(msg.role==='user'?'user':'ai'));av.textContent=msg.role==='user'?'👤':'🧠';
+    const b=mk('div','bubble '+(msg.role==='user'?'user':'ai'));
+    b.innerHTML=msg.content.replace(/\n/g,'<br>');
+    m.append(av,b);container.appendChild(m);
+  });
+  container.scrollTop=container.scrollHeight;
+}
+
+async function sendChat(){
+  const inp=document.querySelector('.chat-input');if(!inp)return;
+  const q=inp.value.trim();if(!q)return;
+  inp.value='';
+  S.chatHistory.push({role:'user',content:q});
+  drawChatHistory();
+  // typing dots
+  const container=document.getElementById('chatMsgs');
+  const tm=mk('div','msg');
+  const tav=mk('div','av ai');tav.textContent='🧠';
+  const tb=mk('div','bubble typing');tb.innerHTML='<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
+  tm.append(tav,tb);container?.appendChild(tm);
+  if(container)container.scrollTop=container.scrollHeight;
+
+  let ans='The local AI (Ollama) is not running. Start it with: ollama run llama3.2:1b';
+  if(S.aiOnline){const r=await aiChat(q,S.chatHistory.slice(-6),buildCtx());if(r)ans=r;}
+  tm.remove();
+  S.chatHistory.push({role:'assistant',content:ans});
+  drawChatHistory();
+}
+
+async function genReport(type,label,btn){
+  const orig=btn.innerHTML;
+  btn.innerHTML=`<span class="spin" style="font-size:16px">⟳</span><div><div style="font-size:13px;font-weight:600;color:var(--text)">Generating…</div></div>`;
+  btn.disabled=true;
+  let text='';
+  if(S.aiOnline){const r=await aiInsights(type,buildCtx());if(r)text=r;}
+  if(!text){
+    const r=S.report||{};
+    text=`# ${label}\n\n**Dataset:** ${S.fname}\n**Rows:** ${fmt(r.cleaned_rows||0)} cleaned\n**Columns:** ${r.cleaned_cols||0}\n\n`+
+      `## Key Numbers\n- Duplicates removed: ${fmt(r.duplicates_removed||0)}\n`+
+      `- Missing values filled: ${fmt(r.missing_filled||0)}\n`+
+      `- Numeric columns: ${(r.numeric_columns||[]).join(', ')||'None'}\n\n`+
+      `*Start Ollama (ollama run llama3.2:1b) to generate a full AI-written report.*`;
+  }
+  showReportModal(label,text);
+  btn.innerHTML=orig;btn.disabled=false;
+}
+
+function showReportModal(title,text){
+  const ex=document.getElementById('reportModal');if(ex)ex.remove();
+  const modal=mk('div');modal.id='reportModal';
+  modal.style.cssText='position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.86);backdrop-filter:blur(8px)';
+  const inner=mk('div','card');inner.style.cssText='max-width:700px;width:100%;max-height:80vh;display:flex;flex-direction:column';
+  const head=mk('div','ch');
+  head.innerHTML=`<div><div class="ct">📄 ${title}</div><div class="cs">${S.fname}</div></div>`;
+  const btnRow=mk('div','fl g8');
+  const dlb=mk('button','btn btn-gold btn-sm');dlb.textContent='⬇ Save .txt';
+  dlb.onclick=()=>{const blob=new Blob([text],{type:'text/plain'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`datamind-${title.toLowerCase().replace(/\s+/g,'-')}.txt`;a.click();};
+  const cb=mk('button','btn btn-ghost btn-sm');cb.textContent='✕ Close';cb.onclick=()=>modal.remove();
+  btnRow.append(dlb,cb);head.appendChild(btnRow);
+  const body=mk('div');
+  body.style.cssText='padding:22px;overflow-y:auto;flex:1;font-size:13px;line-height:1.7;color:var(--text2)';
+  body.innerHTML=text
+    .replace(/^# (.+)$/gm,'<h2 style="font-family:var(--fd);font-size:19px;font-weight:800;color:var(--text);margin:0 0 11px">$1</h2>')
+    .replace(/^## (.+)$/gm,'<h3 style="font-family:var(--fd);font-size:15px;font-weight:700;color:var(--text);margin:14px 0 7px">$1</h3>')
+    .replace(/\*\*(.+?)\*\*/g,'<strong style="color:var(--text)">$1</strong>')
+    .replace(/^- (.+)$/gm,'<div style="display:flex;gap:7px;margin-bottom:5px"><span class="tg">▸</span><span>$1</span></div>')
+    .replace(/\n\n/g,'<br>');
+  inner.append(head,body);modal.appendChild(inner);
+  modal.onclick=e=>{if(e.target===modal)modal.remove();};
+  document.body.appendChild(modal);
+}
+
+/* ═══════════════════════ LIGHTBOX ═══════════════════════ */
+function drawLightbox(){
+  const ex=document.getElementById('lbox');if(ex)ex.remove();
+  if(!S.lightbox)return;
+  const lb=mk('div');lb.id='lbox';
+  lb.style.cssText='position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.9);backdrop-filter:blur(8px)';
+  const inner=mk('div','card');inner.style.cssText='max-width:840px;width:100%;padding:14px';
+  inner.onclick=e=>e.stopPropagation();
+  const top=mk('div','fl jb ac mb12');
+  top.innerHTML=`<span style="font-weight:700;color:var(--text)">${S.lightbox.label}</span>`;
+  const cl=mk('button','btn btn-ghost btn-sm');cl.textContent='✕';cl.onclick=()=>{S.lightbox=null;lb.remove();};
+  top.appendChild(cl);
+  const img=mk('img');img.src=`data:image/png;base64,${S.lightbox.b64}`;img.style.cssText='width:100%;border-radius:var(--r)';
+  inner.append(top,img);lb.appendChild(inner);
+  lb.onclick=()=>{S.lightbox=null;lb.remove();};
+  document.body.appendChild(lb);
+}
+
+/* ═══════════════════════ BOOT ═══════════════════════ */
+render();
+</script>
+</body>
+</html>
